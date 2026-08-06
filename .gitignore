@@ -1,6 +1,8 @@
-a.out
-*.o
-*.exe
-*.log
 build/
-*.swp
+*.o
+*.out
+*.exe
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
