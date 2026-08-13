@@ -1,4 +1,7 @@
 *.swp
+*.swo
+.*.swp
+.*.swo
 build/
 *.o
 *.out
