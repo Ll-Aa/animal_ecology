@@ -1,5 +1,4 @@
 #include <unistd.h>
-#include <functional>
 #include <thread>
 #include <vector>
 #include "animal.h"
