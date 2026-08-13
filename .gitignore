@@ -2,6 +2,8 @@ build/
 *.o
 *.out
 *.exe
+*.swo
+*.swp
 CMakeCache.txt
 CMakeFiles/
 cmake_install.cmake

@@ -11,9 +11,9 @@ std::string getRandomColor(){
 }
 
 animal::animal()
-  :m_leg(0),m_eye(0),m_color("unknown"),m_mother(nullptr),m_name("unknown"),m_life(80),m_birthTime(time(nullptr)),m_lastBornTime(0){}
+  :m_leg(0),m_eye(0),m_color("unknown"),m_name("unknown"),m_birthTime(time(nullptr)),m_life(80),m_lastBornTime(0),m_mother(nullptr){}
 animal::animal(const uint16_t& nleg,const uint16_t& neye,const std::string& color,const std::string& name,const time_t& life)
-  :m_leg(nleg),m_eye(neye),m_color(color),m_mother(nullptr),m_name(name),m_life(life),m_birthTime(time(nullptr)),m_lastBornTime(0){}
+  :m_leg(nleg),m_eye(neye),m_color(color),m_name(name),m_birthTime(time(nullptr)),m_life(life),m_lastBornTime(0),m_mother(nullptr){}
 void animal::print()const{
   std::cout<<m_name<<": "
            <<"The leg num is:"
@@ -52,7 +52,7 @@ animal* animal::bornAnimalKid(){
   std::cout<<"The base class can not reproduce!"<<std::endl;
   return nullptr;
 }
-animal* animal::bornAnimalKid(const std::string& kidColor,const time_t& life){
+animal* animal::bornAnimalKid(const std::string&,const time_t&){
   std::cout<<"The base class can not reproduce!"<<std::endl;
   return nullptr;
 }
@@ -63,6 +63,15 @@ void animal::addKid(animal* kid){
     m_kid.push_back(kid);
   }
 } 
+
+void animal::removeKid(animal* kid){
+  for(auto it = m_kid.begin(); it != m_kid.end(); ++it){
+    if(*it == kid){
+      m_kid.erase(it);
+      return;
+    }
+  }
+}
 
 size_t animal::getKidNum() const {
   return m_kid.size();
@@ -108,6 +117,7 @@ animal* animal::tryBornKid(){
   if(kid != nullptr){
     m_lastBornTime = time(nullptr);
   }
+  kid->print();
   return kid;
 }
 
@@ -146,21 +156,21 @@ void animal::setBirthTime(time_t t){
 
 animal::~animal(){
   animal::removeTopAnimal(this);
-  std::cout<<m_name<<" died！"<<std::endl;
-  auto ptr = m_kid.begin();
-  while(ptr != m_kid.end()){
-    animal* kid = *ptr;
+  if(m_mother != nullptr){
+    m_mother->removeKid(this);
+    m_mother = nullptr;
+  }
+
+  std::cout<<m_name<<" died!"<<std::endl;
+  for(animal* kid : m_kid){
+    kid->m_mother = nullptr;
     if(kid->getLifeTime() < 5){
       std::cout<<kid->getName()<<" age is: "<<kid->getLifeTime()<<" too young!"<<std::endl;
       delete kid;
-      ptr = m_kid.erase(ptr);
     }
     else {
       std::cout<<kid->getName()<<" survive ,but lose mother"<<std::endl;
-      kid->setMotherPtr(nullptr);
-      ++ptr;
+      animal::addTopAnimal(kid);
     }
   }
 }
-
-

@@ -40,6 +40,7 @@ public:
   virtual animal* bornAnimalKid();
   virtual animal* bornAnimalKid(const std::string& kidColor,const time_t& life);
   void addKid(animal* kid);
+  void removeKid(animal* kid);
   bool isDied() const;
   bool isCanBorn() const;
   animal* tryBornKid();
